@@ -133,7 +133,12 @@ dialog::backdrop{background:#0007}
 
 .printall .psong{break-after:page;margin-bottom:30px}
 @media print{.bar,.stools,.noprint,.hero{display:none!important}body{background:#fff;color:#000}.paper{border:0;box-shadow:none;padding:0}.shead{background:none;color:#000}.shead .pick{display:none}.sg i{color:#000}.sheet{font-size:12.5pt}.ln.sec{color:#000;background:none;padding:0}}
-@media(max-width:600px){.bar .logo{font-size:18px}.bar .lbl{display:none}body:not(.home) .bar .logo span{display:none}.shead .pick{width:50px;height:55px;font-size:22px;clip-path:path('M25 0C41 0 50 7 50 18 50 35 34 50 25 55 16 50 0 35 0 18 0 7 9 0 25 0Z')}}
+@media(max-width:600px){
+  .tools{margin:14px 0 10px}
+  .chips{flex:none;flex-wrap:nowrap;gap:5px;overflow-x:auto;scrollbar-width:none;width:calc(100% + 2*max(4vw,14px));margin:0 calc(-1*max(4vw,14px));padding:2px max(4vw,14px)}.chips::-webkit-scrollbar{display:none}
+  .chip{flex:none;min-height:36px;padding:5px 10px;font-size:13px}
+  .tools .row{gap:6px}.tools .row button{min-height:38px;padding:6px 10px;font-size:13.5px;gap:5px}.tools .lbl{display:none}
+  .bar .logo{font-size:18px}.bar .lbl{display:none}body:not(.home) .bar .logo span{display:none}.shead .pick{width:50px;height:55px;font-size:22px;clip-path:path('M25 0C41 0 50 7 50 18 50 35 34 50 25 55 16 50 0 35 0 18 0 7 9 0 25 0Z')}}
 </style>
 </head>
 <body>
@@ -297,7 +302,7 @@ function viewList() {
         <div class="row">
           ${noCh ? `<button id="fillC" ${busy ? 'disabled' : ''}>${ICON.guitar} Busca acords (${noCh})</button>` : ''}
           ${noL ? `<button id="fillL" ${busy ? 'disabled' : ''}>Busca lletres (${noL})</button>` : ''}
-          <button id="pall">${ICON.print} Imprimeix</button>
+          <button id="pall" aria-label="Imprimeix">${ICON.print}<span class="lbl">Imprimeix</span></button>
         </div>
       </div>
       <div class="prog" id="prog" hidden><i style="width:0"></i></div>
