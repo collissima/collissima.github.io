@@ -45,6 +45,8 @@ label{display:block;font-weight:700;font-size:14px;color:var(--mute);margin:14px
 .bar button{background:#ffffff14;border-color:#ffffff2a;color:#fff}
 .bar button.pri{background:var(--fire);border-color:var(--fire)}
 body.home .bar .logo span{visibility:hidden}
+.bar .nb{padding-left:8px}
+body.home .bar .nb{display:none}
 
 /* portada */
 .hero{position:relative;background:var(--night);color:#fff;overflow:hidden}
@@ -60,8 +62,11 @@ body.home .bar .logo span{visibility:hidden}
 .stat{background:#ffffff14;border:1px solid #ffffff24;border-radius:99px;padding:5px 13px;font-weight:700;font-size:14px;backdrop-filter:blur(3px)}
 .stat b{color:var(--ember)}
 .search{max-width:560px;position:relative}
-.search input{padding-left:46px;min-height:54px;font-size:17px;border:0;box-shadow:0 8px 30px #0006;background:#fffdf8;color:#1f2a24}
-.search svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);width:20px;color:#67756c}
+.search input{padding-left:46px;padding-right:54px;min-height:54px;font-size:17px;border:0;box-shadow:0 8px 30px #0006;background:#fffdf8;color:#1f2a24}
+.search>svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);width:20px;color:#67756c}
+.search input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;display:none}
+.search .qx{position:absolute;right:5px;top:5px;bottom:5px;width:44px;min-height:0;padding:0;justify-content:center;border:0;border-radius:10px;background:#1f2a2412;color:#1f2a24}
+.search .qx[hidden]{display:none}
 .flame{transform-origin:50% 100%;animation:fl 1.6s ease-in-out infinite alternate}
 .flame.b{animation-duration:1.15s;animation-delay:-.4s}.flame.c{animation-duration:.9s;animation-delay:-.7s}
 @keyframes fl{0%{transform:scale(1,1) skewX(0)}50%{transform:scale(.94,1.07) skewX(2deg)}100%{transform:scale(1.04,.95) skewX(-2deg)}}
@@ -128,12 +133,14 @@ dialog::backdrop{background:#0007}
 
 .printall .psong{break-after:page;margin-bottom:30px}
 @media print{.bar,.stools,.noprint,.hero{display:none!important}body{background:#fff;color:#000}.paper{border:0;box-shadow:none;padding:0}.shead{background:none;color:#000}.shead .pick{display:none}.sg i{color:#000}.sheet{font-size:12.5pt}.ln.sec{color:#000;background:none;padding:0}}
-@media(max-width:600px){.bar .logo{font-size:18px}.bar .lbl{display:none}.shead .pick{width:50px;height:55px;font-size:22px;clip-path:path('M25 0C41 0 50 7 50 18 50 35 34 50 25 55 16 50 0 35 0 18 0 7 9 0 25 0Z')}}
+@media(max-width:600px){.bar .logo{font-size:18px}.bar .lbl{display:none}body:not(.home) .bar .logo span{display:none}.shead .pick{width:50px;height:55px;font-size:22px;clip-path:path('M25 0C41 0 50 7 50 18 50 35 34 50 25 55 16 50 0 35 0 18 0 7 9 0 25 0Z')}}
 </style>
 </head>
 <body>
 <header class="bar"><div class="wrap">
-  <div class="logo" id="home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3c3 5 8 8 8 15a8 8 0 0 1-16 0c0-4 2-6 3-8 1 3 2 4 3 4-1-4 0-8 2-11Z" fill="#ff6b2c"/><path d="M16 15c2 3 4 4 4 7a4 4 0 0 1-8 0c0-2 2-4 4-7Z" fill="#ffb547"/><path d="M5 28 27 24M5 24l22 4" stroke="#8a5a3a" stroke-width="3" stroke-linecap="round"/></svg><span>El cançoner de la Collíssima</span></div>
+  <button class="nb" id="navBack"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><span>Inici</span></button>
+  <div class="logo" id="home" title="Inici"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3c3 5 8 8 8 15a8 8 0 0 1-16 0c0-4 2-6 3-8 1 3 2 4 3 4-1-4 0-8 2-11Z" fill="#ff6b2c"/><path d="M16 15c2 3 4 4 4 7a4 4 0 0 1-8 0c0-2 2-4 4-7Z" fill="#ffb547"/><path d="M5 28 27 24M5 24l22 4" stroke="#8a5a3a" stroke-width="3" stroke-linecap="round"/></svg><span>El cançoner de la Collíssima</span></div>
+  <button id="findBtn" aria-label="Cerca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span class="lbl">Cerca</span></button>
   <button class="pri" id="addBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span class="lbl">Afegeix cançó</span></button>
 </div></header>
 <main id="app"><p class="wrap muted" style="padding:40px 0">Encenent el foc…</p></main>
@@ -156,8 +163,8 @@ const ICON = {
   guitar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m14 10 6-6m-2-2 4 4"/><path d="M11.5 8.5c-1.5-1.5-4-1.2-5 .5L5 11.5c-2 0-3.5 1.5-3 3.5.4 2 2.6 4.6 4.6 5.4 2 .7 4-.6 4-2.9l2.5-1.5c1.7-1 2-3.5.5-5"/><circle cx="8.5" cy="15.5" r="1.5"/></svg>',
   print: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M7 14h10v7H7z"/></svg>',
   edit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16zM14 6l4 4"/></svg>',
-  back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
   play: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>',
+  x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>',
   pause: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>',
 };
 
@@ -239,7 +246,18 @@ async function loadPhoto() {
   } catch {}
 }
 const byId = id => songs.find(s => s.id === id);
-function go(h) { if (location.hash !== h) location.hash = h; else route(); }
+// Navegació: go() pinta de seguida (així el focus obre el teclat del mòbil) i marca si venim de la llista,
+// perquè «Inici» faci el mateix que el botó enrere del telèfon i la llista torni on era.
+let shown = null, onList = false, listY = 0, toTop = false;
+function go(h, top) {
+  toTop = !!top;
+  if ((location.hash || '#') === h) return route(true);
+  const fromList = onList;
+  location.hash = h;
+  if (fromList) history.replaceState({ fromList: true }, '');
+  route();
+}
+const goBack = () => history.state?.fromList ? history.back() : go('#');
 
 // ---------- portada ----------
 const scene = () => {
@@ -271,7 +289,7 @@ function viewList() {
     <section class="hero${photoUrl ? ' withphoto' : ''}">${scene()}${photoUrl ? `<div class="photo" style="background-image:url(${photoUrl})" role="img" aria-label="Foto de la colla"></div>` : ''}<div class="wrap">
       <h1>El cançoner de la <em>Collíssima</em></h1>
       <div class="stats"><span class="stat"><b>${songs.length}</b> cançons</span><span class="stat"><b>${nL}</b> amb lletra</span><span class="stat"><b>${nC}</b> amb acords</span></div>
-      <div class="search">${ICON.search}<input id="q" type="search" placeholder="Cerca per número, títol, artista o lletra…" value="${esc(query)}" aria-label="Cerca"></div>
+      <div class="search">${ICON.search}<input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="Cerca per número, títol, artista o lletra…" value="${esc(query)}" aria-label="Cerca"><button type="button" class="qx" id="qx" aria-label="Esborra la cerca"${query ? '' : ' hidden'}>${ICON.x}</button></div>
     </div></section>
     <div class="wrap">
       <div class="tools">
@@ -285,15 +303,32 @@ function viewList() {
       <div class="prog" id="prog" hidden><i style="width:0"></i></div>
       <ul class="grid" id="ul"></ul>
     </div>`;
+  let found = [];
   const draw = () => {
     const q = norm(query.trim()).replace(/^#/, '');
-    const list = songs.filter(s => (!q || String(s.num) === q || norm(`${s.title} ${s.artist} ${s.text}`).includes(q)) &&
+    const list = found = songs.filter(s => (!q || String(s.num) === q || norm(`${s.title} ${s.artist} ${s.text}`).includes(q)) &&
       (filter === 'tot' || (filter === 'ch' ? hasChords(s.text) : filter === 'noch' ? !hasChords(s.text) : !s.text))).sort((a, b) => a.num - b.num);
     $('#ul').innerHTML = list.map(s => { const c = hasChords(s.text); return `<li class="card${c ? ' ch' : ''}" data-id="${esc(s.id)}" tabindex="0"><span class="pick">${s.num}</span><span class="t"><b>${esc(s.title)}</b><small>${esc(s.artist || '—')}</small></span><span class="badge${c ? ' ch' : ''}">${c ? 'acords' : s.text ? 'lletra' : 'buida'}</span></li>`; }).join('')
       || `<li class="empty">Res trobat. <button id="addq" class="pri">Afegeix «${esc(query)}»</button></li>`;
   };
   draw();
-  $('#q').addEventListener('input', e => { query = e.target.value; draw(); });
+  const qi = $('#q'), qx = $('#qx');
+  const setQ = v => { query = v; qx.hidden = !v; draw(); };
+  qi.addEventListener('input', () => setQ(qi.value));
+  qx.addEventListener('mousedown', e => e.preventDefault()); // que el teclat no es tanqui
+  qx.onclick = () => { qi.value = ''; setQ(''); qi.focus(); };
+  qi.addEventListener('keydown', e => {
+    if (e.isComposing) return;
+    if (e.key === 'Escape' && qi.value) { e.preventDefault(); qi.value = ''; setQ(''); }
+    if (e.key !== 'Enter') return;
+    // Intro: si és un número de cançó o només en surt una, obre-la; si no, amaga el teclat i mostra els resultats
+    e.preventDefault();
+    const n = query.trim().replace(/^#/, '');
+    const one = songs.find(s => String(s.num) === n) || (found.length === 1 && found[0]);
+    if (one) return go('#c-' + one.id);
+    qi.blur();
+    if (found.length) scrollTo({ top: $('#ul').getBoundingClientRect().top + scrollY - 72, behavior: 'smooth' });
+  });
   $('#chips').onclick = e => { const b = e.target.closest('[data-f]'); if (!b) return; filter = b.dataset.f; $('#chips').querySelectorAll('.chip').forEach(x => x.classList.toggle('on', x === b)); draw(); };
   const open = e => { if (e.target.id === 'addq') { sessionStorage.setItem('newTitle', query); return go('#nova'); } const li = e.target.closest('li[data-id]'); if (li) go('#c-' + li.dataset.id); };
   $('#ul').addEventListener('click', open);
@@ -335,7 +370,6 @@ function viewSong(s) {
   app.innerHTML = `
     <section class="shead"><svg class="deco" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.2">${ICON.guitar.replace(/<svg[^>]*>|<\/svg>/g, '')}</svg><div class="wrap"><span class="pick">${s.num}</span><div><h2>${esc(s.title)}</h2><div class="art">${esc(s.artist)}</div></div></div></section>
     <div class="stools noprint"><div class="wrap">
-      <button id="back" aria-label="Torna a la llista">${ICON.back}</button>
       ${ch ? `<span class="grp" title="Transposa"><button id="dn" aria-label="Baixa mig to">−</button><span id="kk">To 0</span><button id="up" aria-label="Puja mig to">+</button></span><button id="tc" class="${showC ? 'on' : ''}">${ICON.guitar}<span class="lbl">Acords</span></button>` : ''}
       <span class="grp"><button id="sm" aria-label="Lletra més petita">A−</button><button id="bg" aria-label="Lletra més gran">A+</button></span>
       <button id="auto" title="Desplaçament automàtic">${ICON.play}</button>
@@ -357,7 +391,6 @@ function viewSong(s) {
     if (ch) { $('#kk').textContent = 'To ' + (k > 0 ? '+' : '') + k; $('#cs').innerHTML = set.map(c => `<b>${esc(transpose(c, k))}</b>`).join(''); $('#cs').hidden = !showC; }
   };
   draw();
-  $('#back').onclick = () => go('#');
   if (ch) {
     $('#up').onclick = () => { k = k >= 11 ? 0 : k + 1; draw(); };
     $('#dn').onclick = () => { k = k <= -11 ? 0 : k - 1; draw(); };
@@ -450,30 +483,39 @@ function viewEdit(s) {
 }
 
 function printAll() {
+  if (onList) listY = scrollY;
+  onList = false;
   document.body.classList.remove('home');
   const list = songs.filter(s => s.text).sort((a, b) => a.num - b.num);
-  app.innerHTML = `<div class="stools noprint"><div class="wrap"><button id="back">${ICON.back}</button><span class="muted" style="flex:1">${list.length} cançons amb lletra</span><button class="pri" id="go">${ICON.print} Imprimeix / desa PDF</button></div></div>
+  app.innerHTML = `<div class="stools noprint"><div class="wrap"><span class="muted" style="flex:1">${list.length} cançons amb lletra</span><button class="pri" id="go">${ICON.print} Imprimeix / desa PDF</button></div></div>
     <div class="wrap printall">
       <section class="psong"><h2 style="font-size:40px">El cançoner de la Collíssima</h2><ol>${list.map(s => `<li value="${s.num}">${esc(s.title)} <span class="muted">— ${esc(s.artist)}</span></li>`).join('')}</ol></section>
       ${list.map(s => `<section class="psong"><div class="muted">#${s.num}</div><h2 style="margin:0">${esc(s.title)}</h2><div class="muted">${esc(s.artist)}</div><div class="sheet" style="margin-top:12px">${render(s.text, 0)}</div></section>`).join('')}
     </div>`;
-  $('#back').onclick = () => go('#');
   $('#go').onclick = () => print();
 }
 
-function route() {
-  cancelAnimationFrame(scroller);
+function route(force) {
   const h = location.hash.slice(1);
+  if (h === shown && force !== true) return; // ja pintada per go()
+  const top = toTop; toTop = false;
+  cancelAnimationFrame(scroller);
+  if (onList) listY = scrollY;
+  shown = h; onList = false;
   scrollTo(0, 0);
   if (h === 'nova') return viewEdit(null);
   const m = h.match(/^([ce])-(.+)$/);
   const s = m && byId(m[2]);
   if (s) return m[1] === 'c' ? viewSong(s) : viewEdit(s);
-  viewList();
+  viewList(); onList = true;
+  if (!top) scrollTo(0, listY);
 }
-$('#home').onclick = () => go('#');
+history.scrollRestoration = 'manual';
+$('#home').onclick = () => go('#', true);
+$('#navBack').onclick = goBack;
+$('#findBtn').onclick = () => { query = ''; go('#', true); $('#q')?.focus(); };
 $('#addBtn').onclick = () => go('#nova');
-addEventListener('hashchange', route);
+addEventListener('hashchange', () => route());
 refresh().then(() => { route(); loadPhoto(); }).catch(e => app.innerHTML = `<div class="wrap notice"><p>No es pot connectar amb el servidor: ${esc(e.message)}</p></div>`);
 }
 </script>
