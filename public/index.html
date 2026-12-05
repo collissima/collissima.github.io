@@ -204,7 +204,7 @@ async function refresh() { songs = (await api('/api/songs')).songs; }
 let photoUrl = '';
 async function loadPhoto() {
   try {
-    const r = await fetch(API + '/api/photo', { headers: { 'x-pin': st('pin') || '' } });
+    const r = await fetch(API + '/api/photo?v=2', { headers: { 'x-pin': st('pin') || '' } });
     if (!r.ok) return;
     photoUrl = URL.createObjectURL(await r.blob());
     if (document.body.classList.contains('home') && $('.hero') && !$('.hero .photo')) viewList();
