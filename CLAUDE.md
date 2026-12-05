@@ -12,7 +12,9 @@ Escriu en català a l'usuari. Llegeix `LLEGEIX-ME.md` per a la descripció funci
 
 ## Producció (Neon)
 - Projecte `plain-dawn-03306096` (canconer-collissima), branca `br-misty-resonance-bgs5u3cn`, funció `canconer`.
-- URL: https://br-misty-resonance-bgs5u3cn-canconer.compute.c-9.eu-central-1.aws.neon.tech/
+- Web: https://collissima.github.io (GitHub Pages, repo públic `collissima/collissima.github.io`; es publica sola a cada push a `main` des de `public/`).
+- API: https://br-misty-resonance-bgs5u3cn-canconer.compute.c-9.eu-central-1.aws.neon.tech/ (CORS a `api.mjs`).
+- La foto de la colla NO va al repo (és públic): només a Neon (`files`) i a `privat/` local.
 - Dades: taula `songs (id text pk, data jsonb)` i `files (name, type, b64)` (la foto `colla`). **Les dades bones són a Neon**; no les sobreescriguis amb `data/`.
 - Secret `CANCONER_PIN` a la funció (no el posis al repositori).
 
