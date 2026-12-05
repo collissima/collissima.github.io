@@ -1,0 +1,9 @@
+node_modules/
+neon/dist/
+neon/assets.gen.mjs
+data/songs.json
+data/songs.json.tmp
+data/songs.backup.json
+data/*.txt
+.env*
+privat/

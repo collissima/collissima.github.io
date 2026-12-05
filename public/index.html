@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El cançoner de la Collíssima</title>
+<meta name="theme-color" content="#0f2a22">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: càlid, de colla, cantar al voltant del foc
+   IDEA: un cançoner de campament, obert a la vora de la foguera
+   PICTURE: nit al bosc, pins i una foguera que crepita, amb espurnes
+   COLOUR and TYPE: verd pi nocturn + taronja foc + paper; Caprasimo + Nunito
+   LAYOUT: portada amb escena, llista de fitxes amb pues de guitarra, fitxa de paper */
+:root{color-scheme:light dark;
+  --night:#0f2a22;--pine:#1d4a3a;--fire:#ff6b2c;--ember:#ffb547;
+  --bg:light-dark(#f6f1e7,#0b1612);--paper:light-dark(#fffdf8,#13211b);--ink:light-dark(#1f2a24,#ecf1e9);
+  --mute:light-dark(#67756c,#97a89d);--line:light-dark(#e6dfd0,#24372e);--chord:light-dark(#d4500f,#ff9a5c);--soft:light-dark(#fbeee2,#1c2d25)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.disp{font-family:Caprasimo,Georgia,serif;font-weight:400;letter-spacing:.2px}
+a{color:var(--chord)}
+.wrap{max-width:980px;margin:0 auto;padding:0 max(4vw,14px)}
+button,.btn{font:700 15px Nunito,system-ui,sans-serif;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);border-radius:12px;padding:9px 14px;min-height:44px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;text-decoration:none;transition:transform .1s}
+button:active{transform:scale(.97)}button:disabled{opacity:.6;cursor:progress}
+button.pri{background:var(--fire);border-color:var(--fire);color:#fff}
+button.on{background:var(--pine);border-color:var(--pine);color:#fff}
+button svg{width:18px;height:18px;flex:none}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--ember);outline-offset:2px}
+input,textarea{font:16px Nunito,system-ui,sans-serif;width:100%;padding:11px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink)}
+textarea{font-family:ui-monospace,Consolas,monospace;font-size:14px;min-height:50vh;line-height:1.45}
+label{display:block;font-weight:700;font-size:14px;color:var(--mute);margin:14px 0 5px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.muted{color:var(--mute);font-size:14px}
+
+/* barra superior */
+.bar{background:var(--night);color:#f4efe4;position:sticky;top:0;z-index:20;box-shadow:0 2px 12px #0004}
+.bar .wrap{display:flex;align-items:center;gap:12px;min-height:60px}
+.bar .logo{flex:1;font:22px/1.1 Caprasimo,Georgia,serif;cursor:pointer;display:flex;align-items:center;gap:10px;color:#fff}
+.bar .logo svg{width:30px;height:30px}
+.bar button{background:#ffffff14;border-color:#ffffff2a;color:#fff}
+.bar button.pri{background:var(--fire);border-color:var(--fire)}
+body.home .bar .logo span{visibility:hidden}
+
+/* portada */
+.hero{position:relative;background:var(--night);color:#fff;overflow:hidden}
+.hero svg.scene{position:absolute;inset:0;width:100%;height:100%}
+.hero .photo{position:absolute;inset:0;background-size:cover;background-position:center 35%;animation:fade .6s ease-out}
+.hero .photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0f2a22e6 0%,#0f2a2299 45%,#0f2a2233 75%,#0f2a22cc 100%)}
+.hero.withphoto .wrap{padding-bottom:clamp(150px,22vw,260px)}
+@keyframes fade{from{opacity:0}}
+.hero .wrap{position:relative;padding-top:clamp(36px,7vw,80px);padding-bottom:clamp(110px,17vw,190px)}
+.hero h1{font-size:clamp(36px,7vw,64px);line-height:1.02;margin:0 0 10px;max-width:11em;text-wrap:balance;text-shadow:0 3px 0 #0006}
+.hero h1 em{font-style:normal;color:var(--ember)}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 20px}
+.stat{background:#ffffff14;border:1px solid #ffffff24;border-radius:99px;padding:5px 13px;font-weight:700;font-size:14px;backdrop-filter:blur(3px)}
+.stat b{color:var(--ember)}
+.search{max-width:560px;position:relative}
+.search input{padding-left:46px;min-height:54px;font-size:17px;border:0;box-shadow:0 8px 30px #0006;background:#fffdf8;color:#1f2a24}
+.search svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);width:20px;color:#67756c}
+.flame{transform-origin:50% 100%;animation:fl 1.6s ease-in-out infinite alternate}
+.flame.b{animation-duration:1.15s;animation-delay:-.4s}.flame.c{animation-duration:.9s;animation-delay:-.7s}
+@keyframes fl{0%{transform:scale(1,1) skewX(0)}50%{transform:scale(.94,1.07) skewX(2deg)}100%{transform:scale(1.04,.95) skewX(-2deg)}}
+.spark{animation:sp 3s linear infinite;opacity:0}
+@keyframes sp{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(-120px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.flame,.spark{animation:none}.spark{opacity:.8}}
+
+/* llista */
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:22px 0 14px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{min-height:38px;padding:6px 13px;border-radius:99px;font-size:14px}
+.chip.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.prog{height:6px;border-radius:9px;background:var(--line);overflow:hidden;margin:-4px 0 14px}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--ember),var(--fire));transition:width .3s}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:10px;margin:0 0 60px;padding:0;list-style:none}
+.card{display:flex;gap:14px;align-items:center;padding:12px 14px;background:var(--paper);border:1.5px solid var(--line);border-radius:16px;cursor:pointer;transition:border-color .15s,transform .15s}
+.card:hover{border-color:var(--fire);transform:translateY(-2px)}
+.pick{flex:none;width:44px;height:48px;display:grid;place-items:center;font:20px Caprasimo,Georgia,serif;color:#fff;background:var(--pine);border-radius:48% 48% 50% 50%/40% 40% 60% 60%;clip-path:path('M22 0C36 0 44 6 44 16 44 30 30 44 22 48 14 44 0 30 0 16 0 6 8 0 22 0Z');padding-bottom:6px}
+.card.ch .pick{background:var(--fire)}
+.card .t{flex:1;line-height:1.25}.card .t b{display:block;font-weight:800}.card .t small{color:var(--mute);font-size:14px}
+.badge{font-size:12px;font-weight:800;padding:3px 9px;border-radius:99px;white-space:nowrap;background:var(--soft);color:var(--mute)}
+.badge.ch{background:color-mix(in srgb,var(--fire) 16%,transparent);color:var(--chord)}
+.empty{padding:30px;text-align:center;color:var(--mute)}
+
+/* fitxa */
+.shead{background:var(--pine);color:#fff;position:relative;overflow:hidden}
+.shead .wrap{padding-top:28px;padding-bottom:26px;display:flex;gap:18px;align-items:center}
+.shead .pick{width:64px;height:70px;font-size:28px;background:var(--fire);clip-path:path('M32 0C52 0 64 9 64 23 64 44 44 64 32 70 20 64 0 44 0 23 0 9 12 0 32 0Z')}
+.shead h2{font-size:clamp(28px,5.5vw,46px);line-height:1.05;margin:0;text-wrap:balance}
+.shead .art{opacity:.85;font-weight:700;font-size:18px}
+.shead svg.deco{position:absolute;right:-20px;bottom:-10px;width:220px;opacity:.13}
+.stools{position:sticky;top:60px;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.stools .wrap{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding-top:8px;padding-bottom:8px}
+.grp{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:12px;background:var(--paper)}
+.grp button{border:0;background:none;min-width:44px;justify-content:center}
+.grp span{min-width:2.6em;text-align:center;font-weight:800;font-size:14px}
+.chordset{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0 0}
+.chordset b{font-weight:800;color:var(--chord);background:color-mix(in srgb,var(--fire) 10%,var(--paper));border:1.5px solid color-mix(in srgb,var(--fire) 30%,transparent);border-radius:9px;padding:2px 10px;font-size:15px}
+.paper{background:var(--paper);border:1.5px solid var(--line);border-radius:18px;padding:clamp(18px,4vw,40px);margin:18px 0;box-shadow:0 10px 30px -18px #0004}
+.sheet{font-size:var(--fs,18px)}
+.ln{min-height:1.5em;margin:0;line-height:1.3}
+.ln.blank{height:.9em;min-height:0}
+.ln.sec{display:inline-block;font-weight:800;font-size:.72em;color:#fff;background:var(--pine);padding:1px 10px;border-radius:99px;margin:.7em 0 .3em}
+.ln.cmt{font-style:italic;color:var(--mute);font-size:.8em}
+.sg{display:inline-flex;flex-direction:column;vertical-align:bottom;white-space:pre}
+.sg i{font-style:normal;font-weight:800;color:var(--chord);font-size:.82em;line-height:1.25;min-height:1.25em;padding-right:.4em}
+.nochords .sg i{display:none}.nochords .ln.chonly{display:none}
+.notice{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:14px 16px;border-radius:14px;background:var(--soft);margin:18px 0}
+.notice p{margin:0;flex:1 1 260px}
+.src{font-size:13px;color:var(--mute);margin:6px 0 60px}
+
+/* editor */
+.cands{display:grid;gap:8px;margin:10px 0}
+.cand{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--paper);cursor:pointer}
+.cand.sel{border-color:var(--fire);box-shadow:0 0 0 2px var(--fire)}
+.cand pre{margin:6px 0 0;font:13px/1.35 Nunito,system-ui;color:var(--mute);white-space:pre-wrap;max-height:4.2em;overflow:hidden}
+.hint{font-size:14px;color:var(--mute);background:var(--soft);border-radius:12px;padding:10px 14px;margin:8px 0}
+dialog{border:0;border-radius:16px;padding:20px;background:var(--paper);color:var(--ink);width:min(92vw,380px)}
+dialog::backdrop{background:#0007}
+#toast{position:fixed;bottom:18px;left:50%;transform:translate(-50%,20px);background:var(--night);color:#fff;font-weight:700;padding:11px 18px;border-radius:12px;opacity:0;transition:.25s;pointer-events:none;z-index:50;box-shadow:0 8px 24px #0005}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+
+.printall .psong{break-after:page;margin-bottom:30px}
+@media print{.bar,.stools,.noprint,.hero{display:none!important}body{background:#fff;color:#000}.paper{border:0;box-shadow:none;padding:0}.shead{background:none;color:#000}.shead .pick{display:none}.sg i{color:#000}.sheet{font-size:12.5pt}.ln.sec{color:#000;background:none;padding:0}}
+@media(max-width:600px){.bar .logo{font-size:18px}.bar .lbl{display:none}.shead .pick{width:50px;height:55px;font-size:22px;clip-path:path('M25 0C41 0 50 7 50 18 50 35 34 50 25 55 16 50 0 35 0 18 0 7 9 0 25 0Z')}}
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <div class="logo" id="home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3c3 5 8 8 8 15a8 8 0 0 1-16 0c0-4 2-6 3-8 1 3 2 4 3 4-1-4 0-8 2-11Z" fill="#ff6b2c"/><path d="M16 15c2 3 4 4 4 7a4 4 0 0 1-8 0c0-2 2-4 4-7Z" fill="#ffb547"/><path d="M5 28 27 24M5 24l22 4" stroke="#8a5a3a" stroke-width="3" stroke-linecap="round"/></svg><span>El cançoner de la Collíssima</span></div>
+  <button class="pri" id="addBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span class="lbl">Afegeix cançó</span></button>
+</div></header>
+<main id="app"><p class="wrap muted" style="padding:40px 0">Encenent el foc…</p></main>
+<div id="toast" role="status"></div>
+<script type="module">
+import { toInline, transpose, isChord, chordsIn, hasChords } from './chords.js';
+{
+const $ = (s, e = document) => e.querySelector(s);
+const app = $('#app');
+// La pàgina pot estar a GitHub Pages; les dades sempre venen de l'API a Neon.
+const API = location.hostname.endsWith('github.io') ? 'https://br-misty-resonance-bgs5u3cn-canconer.compute.c-9.eu-central-1.aws.neon.tech' : '';
+const esc = (s = '') => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm = (s = '') => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+let songs = [], query = '', filter = 'tot', busy = false;
+const st = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch {} };
+const toast = (t) => { const e = $('#toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove('on'), 2800); };
+const ICON = {
+  search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>',
+  guitar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m14 10 6-6m-2-2 4 4"/><path d="M11.5 8.5c-1.5-1.5-4-1.2-5 .5L5 11.5c-2 0-3.5 1.5-3 3.5.4 2 2.6 4.6 4.6 5.4 2 .7 4-.6 4-2.9l2.5-1.5c1.7-1 2-3.5.5-5"/><circle cx="8.5" cy="15.5" r="1.5"/></svg>',
+  print: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M7 14h10v7H7z"/></svg>',
+  edit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16zM14 6l4 4"/></svg>',
+  back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
+  play: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>',
+  pause: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>',
+};
+
+async function api(path, opt = {}) {
+  const r = await fetch(API + path, { ...opt, headers: { 'content-type': 'application/json', 'x-pin': st('pin') || '', ...(opt.headers || {}) } });
+  const b = await r.json().catch(() => ({}));
+  if (b.pin && (r.status === 401 || r.status === 429)) { await askPin(r.status === 429 ? b.error : st('pin') ? 'PIN incorrecte' : ''); return api(path, opt); }
+  if (!r.ok) throw Object.assign(new Error(b.error || 'Error ' + r.status), { body: b, status: r.status });
+  return b;
+}
+// Porta d'entrada: demana el PIN de la colla i el recorda en aquest dispositiu.
+function askPin(msg) {
+  return new Promise(ok => {
+    document.body.classList.add('home');
+    app.innerHTML = `<section class="hero" style="min-height:calc(100vh - 60px)">${scene()}<div class="wrap">
+      <h1>El cançoner de la <em>Collíssima</em></h1>
+      <form id="pf" class="search" style="max-width:340px" autocomplete="off">
+        <label for="pin" style="color:#fff">PIN de la colla</label>
+        <div class="row"><input id="pin" type="password" inputmode="numeric" autocomplete="current-password" style="flex:1;padding-left:14px;font-size:22px;letter-spacing:6px" required autofocus>
+        <button class="pri" style="min-height:54px">Entra</button></div>
+        <p style="color:var(--ember);font-weight:700;min-height:1.5em">${esc(msg || '')}</p>
+      </form></div></section>`;
+    $('#pin').focus();
+    $('#pf').onsubmit = e => { e.preventDefault(); st('pin', $('#pin').value.trim()); ok(); };
+  });
+}
+
+function render(text, k) {
+  return text.split('\n').map(l => {
+    if (!l.trim()) return '<p class="ln blank"></p>';
+    const dir = l.trim().match(/^\{(\w+):?\s*(.*)\}$/);
+    if (dir) return dir[2] ? `<p class="ln cmt">${esc(dir[2])}</p>` : '';
+    const parts = l.split(/\[([^\]]+)\]/);
+    if (parts.length === 1) return `<p class="ln">${esc(l)}</p>`;
+    if (parts.length === 3 && !parts[0].trim() && !parts[2].trim() && !isChord(parts[1])) return `<div><span class="ln sec">${esc(parts[1].replace(/:$/, ''))}</span></div>`;
+    const lyric = parts.filter((_, i) => i % 2 === 0).join('').trim();
+    let h = parts[0] ? `<span class="sg"><i></i>${esc(parts[0])}</span>` : '';
+    for (let i = 1; i < parts.length; i += 2) {
+      const c = parts[i], t = parts[i + 1] || '';
+      if (!isChord(c)) { h += `<span class="sg"><i></i>${esc('[' + c + ']' + t)}</span>`; continue; }
+      h += `<span class="sg"><i>${esc(transpose(c, k))}</i>${t ? esc(t) : '&nbsp;'}</span>`;
+    }
+    return `<p class="ln${lyric ? '' : ' chonly'}">${h}</p>`;
+  }).join('');
+}
+
+async function refresh() { songs = (await api('/api/songs')).songs; }
+// La foto de la colla es demana amb el PIN i es mostra des d'un blob local.
+let photoUrl = '';
+async function loadPhoto() {
+  try {
+    const r = await fetch(API + '/api/photo', { headers: { 'x-pin': st('pin') || '' } });
+    if (!r.ok) return;
+    photoUrl = URL.createObjectURL(await r.blob());
+    if (document.body.classList.contains('home') && $('.hero') && !$('.hero .photo')) viewList();
+  } catch {}
+}
+const byId = id => songs.find(s => s.id === id);
+function go(h) { if (location.hash !== h) location.hash = h; else route(); }
+
+// ---------- portada ----------
+const scene = () => {
+  const stars = Array.from({ length: 60 }, (_, i) => { const x = (i * 137.5) % 1200, y = (i * 53.7) % 260, r = (i % 3) * .4 + .6; return `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${r}" fill="#fff" opacity="${(.3 + (i % 5) * .14).toFixed(2)}"/>`; }).join('');
+  const pine = (x, h, c) => `<path d="M${x} ${600 - h}l${h * .22} ${h * .45}h-${h * .1}l${h * .18} ${h * .35}h-${h * .1}l${h * .16} ${h * .2}h-${h * .92}l${h * .16}-${h * .2}h-${h * .1}l${h * .18}-${h * .35}h-${h * .1}z" fill="${c}"/>`;
+  const sparks = [0, 1, 2, 3, 4, 5].map(i => `<circle class="spark" cx="${945 + (i % 3 - 1) * 14}" cy="470" r="2.2" fill="#ffb547" style="animation-delay:${i * .5}s"/>`).join('');
+  return `<svg class="scene" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#081a15"/><stop offset=".7" stop-color="#14382c"/><stop offset="1" stop-color="#1d4a3a"/></linearGradient>
+    <radialGradient id="glow" cx=".79" cy=".86" r=".38"><stop offset="0" stop-color="#ff8a3d" stop-opacity=".55"/><stop offset="1" stop-color="#ff8a3d" stop-opacity="0"/></radialGradient></defs>
+    <rect width="1200" height="600" fill="url(#sky)"/>${stars}
+    <circle cx="1060" cy="90" r="34" fill="#fff6dc"/><circle cx="1074" cy="80" r="30" fill="#0b1f19"/>
+    <path d="M0 470 160 380 300 440 470 350 640 430 800 360 980 440 1200 380V600H0Z" fill="#163d30"/>
+    ${pine(60, 210, '#0e2a21')}${pine(170, 150, '#0e2a21')}${pine(1080, 230, '#0e2a21')}${pine(1150, 160, '#0e2a21')}${pine(700, 120, '#12342a')}
+    <rect width="1200" height="600" fill="url(#glow)"/>
+    <path d="M0 540Q600 500 1200 540V600H0Z" fill="#0b211a"/>
+    <g transform="translate(945 548)">
+      <path d="M-52 10 52-6M-52-6 52 10" stroke="#6b4329" stroke-width="13" stroke-linecap="round"/>
+      <path class="flame" d="M0-110C18-80 42-62 42-28 42-4 23 6 0 6S-42-4-42-28C-42-50-24-62-18-80-12-64-8-58-2-56-6-76-6-92 0-110Z" fill="#ff6b2c"/>
+      <path class="flame b" d="M0-70C12-52 26-42 26-20 26-4 14 4 0 4S-26-4-26-20C-26-36-12-46 0-70Z" fill="#ffb547"/>
+      <path class="flame c" d="M0-36C7-26 13-20 13-10 13-1 7 3 0 3S-13-1-13-10C-13-20-6-26 0-36Z" fill="#fff1c4"/>
+    </g>${sparks}</svg>`;
+};
+
+function viewList() {
+  document.body.classList.add('home');
+  const nL = songs.filter(s => s.text).length, nC = songs.filter(s => hasChords(s.text)).length;
+  const noCh = songs.filter(s => !hasChords(s.text)).length, noL = songs.length - nL;
+  app.innerHTML = `
+    <section class="hero${photoUrl ? ' withphoto' : ''}">${scene()}${photoUrl ? `<div class="photo" style="background-image:url(${photoUrl})" role="img" aria-label="Foto de la colla"></div>` : ''}<div class="wrap">
+      <h1>El cançoner de la <em>Collíssima</em></h1>
+      <div class="stats"><span class="stat"><b>${songs.length}</b> cançons</span><span class="stat"><b>${nL}</b> amb lletra</span><span class="stat"><b>${nC}</b> amb acords</span></div>
+      <div class="search">${ICON.search}<input id="q" type="search" placeholder="Cerca per número, títol, artista o lletra…" value="${esc(query)}" aria-label="Cerca"></div>
+    </div></section>
+    <div class="wrap">
+      <div class="tools">
+        <div class="chips" id="chips">${[['tot', 'Totes'], ['ch', 'Amb acords'], ['noch', 'Sense acords'], ['nol', 'Sense lletra']].map(([k, l]) => `<button class="chip${filter === k ? ' on' : ''}" data-f="${k}">${l}</button>`).join('')}</div>
+        <div class="row">
+          ${noCh ? `<button id="fillC" ${busy ? 'disabled' : ''}>${ICON.guitar} Busca acords (${noCh})</button>` : ''}
+          ${noL ? `<button id="fillL" ${busy ? 'disabled' : ''}>Busca lletres (${noL})</button>` : ''}
+          <button id="pall">${ICON.print} Imprimeix</button>
+        </div>
+      </div>
+      <div class="prog" id="prog" hidden><i style="width:0"></i></div>
+      <ul class="grid" id="ul"></ul>
+    </div>`;
+  const draw = () => {
+    const q = norm(query.trim()).replace(/^#/, '');
+    const list = songs.filter(s => (!q || String(s.num) === q || norm(`${s.title} ${s.artist} ${s.text}`).includes(q)) &&
+      (filter === 'tot' || (filter === 'ch' ? hasChords(s.text) : filter === 'noch' ? !hasChords(s.text) : !s.text))).sort((a, b) => a.num - b.num);
+    $('#ul').innerHTML = list.map(s => { const c = hasChords(s.text); return `<li class="card${c ? ' ch' : ''}" data-id="${esc(s.id)}" tabindex="0"><span class="pick">${s.num}</span><span class="t"><b>${esc(s.title)}</b><small>${esc(s.artist || '—')}</small></span><span class="badge${c ? ' ch' : ''}">${c ? 'acords' : s.text ? 'lletra' : 'buida'}</span></li>`; }).join('')
+      || `<li class="empty">Res trobat. <button id="addq" class="pri">Afegeix «${esc(query)}»</button></li>`;
+  };
+  draw();
+  $('#q').addEventListener('input', e => { query = e.target.value; draw(); });
+  $('#chips').onclick = e => { const b = e.target.closest('[data-f]'); if (!b) return; filter = b.dataset.f; $('#chips').querySelectorAll('.chip').forEach(x => x.classList.toggle('on', x === b)); draw(); };
+  const open = e => { if (e.target.id === 'addq') { sessionStorage.setItem('newTitle', query); return go('#nova'); } const li = e.target.closest('li[data-id]'); if (li) go('#c-' + li.dataset.id); };
+  $('#ul').addEventListener('click', open);
+  $('#ul').addEventListener('keydown', e => { if (e.key === 'Enter') open(e); });
+  $('#pall').onclick = printAll;
+  $('#fillC')?.addEventListener('click', () => batch('ch'));
+  $('#fillL')?.addEventListener('click', () => batch('l'));
+}
+
+async function batch(kind) {
+  busy = true;
+  const todo = songs.filter(s => kind === 'ch' ? !hasChords(s.text) : !s.text);
+  let ok = 0;
+  const btn = $(kind === 'ch' ? '#fillC' : '#fillL'), prog = $('#prog');
+  prog.hidden = false;
+  for (const [i, s] of todo.entries()) {
+    if (btn) { btn.disabled = true; btn.lastChild.textContent = ` ${i + 1}/${todo.length}: ${s.title}`; }
+    prog.firstChild.style.width = ((i + 1) / todo.length * 100) + '%';
+    try {
+      if (kind === 'ch') { const r = await api(`/api/songs/${s.id}/chords`, { method: 'POST' }); if (r.found) { ok++; Object.assign(s, r.song); } }
+      else {
+        const { results } = await api(`/api/lyrics?title=${encodeURIComponent(s.title)}&artist=${encodeURIComponent(s.artist)}`);
+        if (results[0]?.score >= 50) { const r = await api('/api/songs/' + s.id, { method: 'PUT', body: JSON.stringify({ text: results[0].lyrics, source: `Lletra: LRCLIB (${results[0].artist} – ${results[0].title})` }) }); Object.assign(s, r.song); ok++; }
+      }
+    } catch (e) { if (e.status === 401) break; }
+  }
+  busy = false;
+  await refresh();
+  toast(kind === 'ch' ? `Acords trobats per a ${ok} de ${todo.length} cançons` : `${ok} lletres trobades de ${todo.length}`);
+  if (!location.hash || location.hash === '#') viewList();
+}
+
+// ---------- fitxa ----------
+let scroller = 0;
+function viewSong(s) {
+  document.body.classList.remove('home');
+  let k = 0, fs = Number(st('fs') || 18), showC = st('nc') !== '1', speed = 0;
+  const ch = hasChords(s.text), set = [...new Set(chordsIn(s.text))];
+  app.innerHTML = `
+    <section class="shead"><svg class="deco" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.2">${ICON.guitar.replace(/<svg[^>]*>|<\/svg>/g, '')}</svg><div class="wrap"><span class="pick">${s.num}</span><div><h2>${esc(s.title)}</h2><div class="art">${esc(s.artist)}</div></div></div></section>
+    <div class="stools noprint"><div class="wrap">
+      <button id="back" aria-label="Torna a la llista">${ICON.back}</button>
+      ${ch ? `<span class="grp" title="Transposa"><button id="dn" aria-label="Baixa mig to">−</button><span id="kk">To 0</span><button id="up" aria-label="Puja mig to">+</button></span><button id="tc" class="${showC ? 'on' : ''}">${ICON.guitar}<span class="lbl">Acords</span></button>` : ''}
+      <span class="grp"><button id="sm" aria-label="Lletra més petita">A−</button><button id="bg" aria-label="Lletra més gran">A+</button></span>
+      <button id="auto" title="Desplaçament automàtic">${ICON.play}</button>
+      <span style="flex:1"></span>
+      <button id="ed">${ICON.edit}<span class="lbl">Edita</span></button><button id="pr" aria-label="Imprimeix">${ICON.print}</button>
+    </div></div>
+    <div class="wrap">
+      ${ch ? `<div class="chordset" id="cs"></div>` : ''}
+      ${!s.text ? `<div class="notice noprint"><p><b>Encara no té lletra.</b> Busca-la o enganxa-la des de l’editor.</p><button id="ed2" class="pri">Afegeix la lletra</button></div>`
+        : !ch ? `<div class="notice noprint"><p><b>Sense acords.</b> Els busco a Ultimate Guitar i Cifra Club.</p><button id="fc" class="pri">${ICON.guitar} Busca acords</button></div>` : ''}
+      <article class="paper"><div id="sh" class="sheet"></div></article>
+      <p class="src">${[s.chordSource && (s.chordUrl ? `<a href="${esc(s.chordUrl)}" target="_blank" rel="noopener">${esc(s.chordSource)}</a>` : esc(s.chordSource)), s.source && esc(s.source)].filter(Boolean).join(' · ')}</p>
+    </div>`;
+  const sh = $('#sh');
+  const draw = () => {
+    sh.innerHTML = s.text ? render(s.text, k) : '<p class="muted">—</p>';
+    sh.style.setProperty('--fs', fs + 'px'); sh.classList.toggle('nochords', !showC);
+    if (ch) { $('#kk').textContent = 'To ' + (k > 0 ? '+' : '') + k; $('#cs').innerHTML = set.map(c => `<b>${esc(transpose(c, k))}</b>`).join(''); $('#cs').hidden = !showC; }
+  };
+  draw();
+  $('#back').onclick = () => go('#');
+  if (ch) {
+    $('#up').onclick = () => { k = k >= 11 ? 0 : k + 1; draw(); };
+    $('#dn').onclick = () => { k = k <= -11 ? 0 : k - 1; draw(); };
+    $('#tc').onclick = e => { showC = !showC; st('nc', showC ? '0' : '1'); e.currentTarget.classList.toggle('on', showC); draw(); };
+  }
+  $('#sm').onclick = () => { fs = Math.max(12, fs - 2); st('fs', fs); draw(); };
+  $('#bg').onclick = () => { fs = Math.min(36, fs + 2); st('fs', fs); draw(); };
+  $('#auto').onclick = e => {
+    speed = speed ? 0 : 1; const b = e.currentTarget; b.innerHTML = speed ? ICON.pause : ICON.play; b.classList.toggle('on', !!speed);
+    cancelAnimationFrame(scroller); let acc = 0;
+    const step = () => { if (!speed) return; acc += .45; if (acc >= 1) { scrollBy(0, Math.floor(acc)); acc %= 1; } if (innerHeight + scrollY >= document.body.scrollHeight - 2) { speed = 0; b.innerHTML = ICON.play; b.classList.remove('on'); return; } scroller = requestAnimationFrame(step); };
+    scroller = requestAnimationFrame(step);
+  };
+  $('#ed').onclick = () => go('#e-' + s.id);
+  $('#ed2')?.addEventListener('click', () => go('#e-' + s.id));
+  $('#fc')?.addEventListener('click', async e => {
+    const b = e.currentTarget; b.disabled = true; b.lastChild.textContent = ' Buscant…';
+    try { const r = await api(`/api/songs/${s.id}/chords`, { method: 'POST' }); await refresh();
+      if (r.found) { toast('Acords trobats ✓'); viewSong(byId(s.id)); }
+      else { b.disabled = false; b.lastChild.textContent = ' Busca acords'; $('.notice p').innerHTML = `<b>No n’he trobat automàticament.</b> ${chordLinks(s)} Copia’ls i enganxa’ls a <b>Edita</b>: s’alinearan sols.`; }
+    } catch (err) { toast(err.message); b.disabled = false; }
+  });
+  $('#pr').onclick = () => print();
+}
+function chordLinks(s) {
+  const q = encodeURIComponent(`${s.title} ${s.artist && !/popular|tradicional/i.test(s.artist) ? s.artist : ''}`.trim());
+  return `Prova a <a href="https://www.ultimate-guitar.com/search.php?search_type=title&value=${q}" target="_blank" rel="noopener">Ultimate Guitar</a>, <a href="https://www.cifraclub.com/?q=${q}" target="_blank" rel="noopener">Cifra Club</a> o <a href="https://www.google.com/search?q=${q}+acords" target="_blank" rel="noopener">Google</a>.`;
+}
+
+// ---------- editor ----------
+function viewEdit(s) {
+  document.body.classList.remove('home');
+  const isNew = !s;
+  s = s || { title: sessionStorage.getItem('newTitle') || '', artist: '', text: '', source: '' };
+  sessionStorage.removeItem('newTitle');
+  app.innerHTML = `
+    <section class="shead"><div class="wrap"><div><h2>${isNew ? 'Una cançó nova' : 'Edita la #' + s.num}</h2><div class="art">${isNew ? 'Posa el títol i l’artista: la lletra i els acords es busquen sols.' : esc(s.title)}</div></div></div></section>
+    <div class="wrap" style="padding-bottom:60px"><form id="f">
+      <div class="row" style="align-items:end"><div style="flex:2 1 220px"><label for="ti">Títol</label><input id="ti" required value="${esc(s.title)}"></div>
+      <div style="flex:1 1 180px"><label for="ar">Artista</label><input id="ar" value="${esc(s.artist)}"></div>
+      <button type="button" id="look">${ICON.search} Tria la lletra</button></div>
+      <div id="cands"></div>
+      <label for="tx">Lletra i acords</label>
+      <div class="hint">Enganxa-hi acords de qualsevol web (acords a la línia de sobre) i es posaran sols en format <code>[G]Ara [D]cantem</code>. ${!isNew ? chordLinks(s) : ''}</div>
+      <textarea id="tx" spellcheck="false" placeholder="Deixa-ho buit: en desar es buscaran la lletra i els acords automàticament.">${esc(s.text)}</textarea>
+      <label for="so">Font de la lletra</label><input id="so" value="${esc(s.source)}">
+      <div class="row" style="margin-top:16px"><button class="pri">${isNew ? 'Desa i busca lletra i acords' : 'Desa'}</button><button type="button" id="cn">Cancel·la</button>${isNew ? '' : '<span style="flex:1"></span><button type="button" id="del">Esborra</button>'}</div>
+    </form></div>`;
+  const tx = $('#tx');
+  tx.addEventListener('paste', () => setTimeout(() => { const v = toInline(tx.value); if (v !== tx.value.trim()) { tx.value = v; toast('Acords alineats amb la lletra ✓'); } }));
+  $('#look').onclick = async () => {
+    const t = $('#ti').value.trim(); if (!t) return $('#ti').focus();
+    const box = $('#cands'); box.innerHTML = '<p class="muted">Buscant…</p>';
+    try {
+      const { results } = await api(`/api/lyrics?title=${encodeURIComponent(t)}&artist=${encodeURIComponent($('#ar').value)}`);
+      if (!results.length) { box.innerHTML = `<div class="hint">No s’ha trobat cap lletra. Enganxa-la a mà. ${chordLinks({ title: t, artist: $('#ar').value })}</div>`; return; }
+      box.innerHTML = `<p class="muted">Tria la versió bona:</p><div class="cands">${results.map((r, i) => `<div class="cand" data-i="${i}"><b>${esc(r.title)}</b> — ${esc(r.artist)} <span class="muted">${esc(r.album || '')}</span><pre>${esc(r.lyrics.slice(0, 200))}</pre></div>`).join('')}</div>`;
+      box.onclick = e => { const c = e.target.closest('.cand'); if (!c) return; const r = results[c.dataset.i];
+        box.querySelectorAll('.cand').forEach(x => x.classList.toggle('sel', x === c));
+        tx.value = r.lyrics; $('#so').value = `Lletra: LRCLIB (${r.artist} – ${r.title})`; if (!$('#ar').value) $('#ar').value = r.artist; toast('Lletra posada'); };
+    } catch (e) { box.innerHTML = `<div class="hint">${esc(e.message)}</div>`; }
+  };
+  $('#cn').onclick = () => history.back();
+  $('#del')?.addEventListener('click', async () => {
+    const d = $('#del'); if (d.dataset.sure !== '1') { d.dataset.sure = '1'; d.textContent = 'Segur? Torna a clicar'; return; }
+    await api('/api/songs/' + s.id, { method: 'DELETE' }); await refresh(); toast('Esborrada'); go('#');
+  });
+  $('#f').onsubmit = async e => {
+    e.preventDefault();
+    const btn = $('button.pri', e.target); btn.disabled = true; btn.textContent = isNew ? 'Buscant lletra…' : 'Desant…';
+    const body = { title: $('#ti').value, artist: $('#ar').value, text: toInline(tx.value), source: $('#so').value };
+    try {
+      let r = isNew ? await api('/api/songs', { method: 'POST', body: JSON.stringify(body) })
+                    : await api('/api/songs/' + s.id, { method: 'PUT', body: JSON.stringify(body) });
+      if (isNew && !hasChords(r.song.text)) {
+        btn.textContent = 'Buscant acords…';
+        const c = await api(`/api/songs/${r.song.id}/chords`, { method: 'POST' }).catch(() => ({}));
+        if (c.found) r = c;
+      }
+      await refresh();
+      toast(isNew ? (hasChords(r.song.text) ? 'Desada amb lletra i acords ✓' : r.song.text ? 'Desada amb lletra (sense acords)' : 'Desada, però no he trobat la lletra') : 'Desada ✓');
+      go('#c-' + r.song.id);
+    } catch (err) {
+      btn.disabled = false; btn.textContent = 'Desa';
+      if (err.status === 409 && err.body.song) { toast(err.message); go('#c-' + err.body.song.id); } else toast(err.message);
+    }
+  };
+}
+
+function printAll() {
+  document.body.classList.remove('home');
+  const list = songs.filter(s => s.text).sort((a, b) => a.num - b.num);
+  app.innerHTML = `<div class="stools noprint"><div class="wrap"><button id="back">${ICON.back}</button><span class="muted" style="flex:1">${list.length} cançons amb lletra</span><button class="pri" id="go">${ICON.print} Imprimeix / desa PDF</button></div></div>
+    <div class="wrap printall">
+      <section class="psong"><h2 style="font-size:40px">El cançoner de la Collíssima</h2><ol>${list.map(s => `<li value="${s.num}">${esc(s.title)} <span class="muted">— ${esc(s.artist)}</span></li>`).join('')}</ol></section>
+      ${list.map(s => `<section class="psong"><div class="muted">#${s.num}</div><h2 style="margin:0">${esc(s.title)}</h2><div class="muted">${esc(s.artist)}</div><div class="sheet" style="margin-top:12px">${render(s.text, 0)}</div></section>`).join('')}
+    </div>`;
+  $('#back').onclick = () => go('#');
+  $('#go').onclick = () => print();
+}
+
+function route() {
+  cancelAnimationFrame(scroller);
+  const h = location.hash.slice(1);
+  scrollTo(0, 0);
+  if (h === 'nova') return viewEdit(null);
+  const m = h.match(/^([ce])-(.+)$/);
+  const s = m && byId(m[2]);
+  if (s) return m[1] === 'c' ? viewSong(s) : viewEdit(s);
+  viewList();
+}
+$('#home').onclick = () => go('#');
+$('#addBtn').onclick = () => go('#nova');
+addEventListener('hashchange', route);
+refresh().then(() => { route(); loadPhoto(); }).catch(e => app.innerHTML = `<div class="wrap notice"><p>No es pot connectar amb el servidor: ${esc(e.message)}</p></div>`);
+}
+</script>
+</body>
+</html>
