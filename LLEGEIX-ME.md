@@ -1,7 +1,7 @@
 # El cançoner de la Collíssima
 
 Una web on afegeixes una cançó (títol + artista) i **la lletra i els acords es busquen sols**:
-la lletra a LRCLIB i els acords a Ultimate Guitar (i, si no hi són, a Cifra Club).
+la lletra a LRCLIB i els acords a Ultimate Guitar (i, si no hi són, a Catorze i a Cifra Club).
 Si no es troben, pots enganxar acords de qualsevol web i es **converteixen sols** a acords
 alineats, transposables i amagables.
 
@@ -28,7 +28,7 @@ Obre http://localhost:3000 (o un altre port amb `PORT=3210`).
   Si Ultimate Guitar respon «massa peticions», espera uns minuts i torna-ho a provar.
 - Fitxa: transposició ±, mostra/amaga acords, llista d'acords usats, mida de lletra,
   desplaçament automàtic per tocar sense mans, imprimir.
-- Edita: enganxa acords de Cifra Club / Ultimate Guitar / on sigui i s'alineen sols
+- Edita: enganxa acords de Catorze / Cifra Club / Ultimate Guitar / on sigui i s'alineen sols
   (format `[G]Ara [D]cantem`). Accepta notació americana (C, Am…) i llatina (Do, Lam…).
 - «Imprimeix el cançoner» → índex + totes les cançons, una per pàgina (desa com a PDF).
 

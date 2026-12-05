@@ -6,7 +6,7 @@ Escriu en català a l'usuari. Llegeix `LLEGEIX-ME.md` per a la descripció funci
 ## Estructura
 - `public/index.html` — tota la interfície (HTML+CSS+JS, mòdul). `public/chords.js` — alineació/transposició d'acords (compartit amb el servidor).
 - `api.mjs` — API com a gestor web (Request → Response); rep un `store`, el PIN, els fitxers i la foto.
-- `lyrics.mjs` (LRCLIB) i `chord-search.mjs` (Ultimate Guitar, reserva Cifra Club).
+- `lyrics.mjs` (LRCLIB) i `chord-search.mjs` (Ultimate Guitar, després Catorze i Cifra Club).
 - `server.mjs` — servidor local amb fitxer JSON (`PORT=3210 CANCONER_PIN=... node server.mjs`).
 - `neon/index.mjs` — entrada de producció a Neon Functions; Postgres via l'API SQL HTTPS de Neon (sense dependències).
 

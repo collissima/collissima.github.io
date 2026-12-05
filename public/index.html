@@ -321,7 +321,7 @@ function viewSong(s) {
     <div class="wrap">
       ${ch ? `<div class="chordset" id="cs"></div>` : ''}
       ${!s.text ? `<div class="notice noprint"><p><b>Encara no té lletra.</b> Busca-la o enganxa-la des de l’editor.</p><button id="ed2" class="pri">Afegeix la lletra</button></div>`
-        : !ch ? `<div class="notice noprint"><p><b>Sense acords.</b> Els busco a Ultimate Guitar i Cifra Club.</p><button id="fc" class="pri">${ICON.guitar} Busca acords</button></div>` : ''}
+        : !ch ? `<div class="notice noprint"><p><b>Sense acords.</b> Els busco a Ultimate Guitar, Catorze i Cifra Club.</p><button id="fc" class="pri">${ICON.guitar} Busca acords</button></div>` : ''}
       <article class="paper"><div id="sh" class="sheet"></div></article>
       <p class="src">${[s.chordSource && (s.chordUrl ? `<a href="${esc(s.chordUrl)}" target="_blank" rel="noopener">${esc(s.chordSource)}</a>` : esc(s.chordSource)), s.source && esc(s.source)].filter(Boolean).join(' · ')}</p>
     </div>`;
@@ -359,7 +359,7 @@ function viewSong(s) {
 }
 function chordLinks(s) {
   const q = encodeURIComponent(`${s.title} ${s.artist && !/popular|tradicional/i.test(s.artist) ? s.artist : ''}`.trim());
-  return `Prova a <a href="https://www.ultimate-guitar.com/search.php?search_type=title&value=${q}" target="_blank" rel="noopener">Ultimate Guitar</a>, <a href="https://www.cifraclub.com/?q=${q}" target="_blank" rel="noopener">Cifra Club</a> o <a href="https://www.google.com/search?q=${q}+acords" target="_blank" rel="noopener">Google</a>.`;
+  return `Prova a <a href="https://www.ultimate-guitar.com/search.php?search_type=title&value=${q}" target="_blank" rel="noopener">Ultimate Guitar</a>, <a href="https://www.catorze.cat/cercador.html?order_by=relevance&text=${q}" target="_blank" rel="noopener">Catorze</a>, <a href="https://www.cifraclub.com/?q=${q}" target="_blank" rel="noopener">Cifra Club</a> o <a href="https://www.google.com/search?q=${q}+acords" target="_blank" rel="noopener">Google</a>.`;
 }
 
 // ---------- editor ----------
