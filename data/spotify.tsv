@@ -1,9 +1,11 @@
 # núm	id de la cançó	enllaç de Spotify	títol — artista
 1	7853506e-453b-4477-b519-f3628ac015c9	https://open.spotify.com/track/054BhpaxELmhu24ECqU8un	Sort de tu — Oques Grasses
 3	pont-desembre-2026-03	https://open.spotify.com/track/0oPdaY4dXtc3ZsaG17V972	Feliz Navidad — José Feliciano
+4	pont-desembre-2026-04	https://open.spotify.com/track/4H8io3ErXXv25WE5Y7tRsC	La Bamba + Twist and Shout — Tradicional mexicana / The Beatles
 5	pont-desembre-2026-05	https://open.spotify.com/track/1vzugDTXDgZCF0QQrzB5hX	L’Empordà — Sopa de Cabra
 6	pont-desembre-2026-06	https://open.spotify.com/track/6hpuesKPNa3WhV48O7Fa47	SUPERESTRELLA — Aitana
 7	pont-desembre-2026-07	https://open.spotify.com/track/1mea3bSkSGXuIRvnydlB5b	Viva la Vida — Coldplay
+8	pont-desembre-2026-08	https://open.spotify.com/track/6KIDYgd03ov7TXZNcE5wk3	La lluna, la pruna — Popular
 9	pont-desembre-2026-09	https://open.spotify.com/track/2YW0b1f8OiVGGuoSLfKhrr	Fent camí — Esquirols
 10	pont-desembre-2026-10	https://open.spotify.com/track/4Id4NRdNDwzSt0CaLWCIdz	La flama — Obrint Pas
 11	pont-desembre-2026-11	https://open.spotify.com/track/1tmwswvJnwOIrskyCKVsgv	Todos los días sale el sol (Chipirón) — Bongo Botrako
@@ -18,6 +20,7 @@
 21	pont-desembre-2026-21	https://open.spotify.com/track/0OVo8wCGIobvRJH69cgDEU	Boig per tu — Sau
 22	pont-desembre-2026-22	https://open.spotify.com/track/0NSBMWUuihqXOlOGuZGSyM	Blue Tack — Els Pets
 23	pont-desembre-2026-23	https://open.spotify.com/track/56h9Sgakq0WoxFEKJpKQm5	Volcans — Buhos
+24	pont-desembre-2026-24	https://open.spotify.com/track/3IeZmxji42gTJ781YVezCp	Louisiana o els camps de cotó — Els Amics de les Arts
 25	pont-desembre-2026-25	https://open.spotify.com/track/0lMd8MhLRcbKwSjYT26LEV	Vestida de nit — Sílvia Pérez Cruz
 26	pont-desembre-2026-26	https://open.spotify.com/track/50xwQXPtfNZFKFeZ0XePWc	Yellow Submarine — The Beatles
 27	pont-desembre-2026-27	https://open.spotify.com/track/7pKfPomDEeI4TPT6EOYjn9	Imagine — John Lennon
@@ -27,6 +30,7 @@
 31	pont-desembre-2026-31	https://open.spotify.com/track/29U7stRjqHU6rMiS8BfaI9	What a Wonderful World — Louis Armstrong
 32	pont-desembre-2026-32	https://open.spotify.com/track/1wtDbmzrTLEvou6NAGM7cV	Bola de Drac — Jordi Vila
 33	pont-desembre-2026-33	https://open.spotify.com/track/7EZC6E7UjZe63f1jRmkWxt	Zombie — The Cranberries
+34	pont-desembre-2026-34	https://open.spotify.com/track/0oqh3mXqAZrhV01k1BALUB	El rei — Gossos
 35	pont-desembre-2026-35	https://open.spotify.com/track/13lhi3UOP0YnQMZVM4DYX6	The Sound of Silence — Simon & Garfunkel
 36	pont-desembre-2026-36	https://open.spotify.com/track/2L93TdW2GMue1H2zlkt30F	Suzanne — Leonard Cohen
 37	pont-desembre-2026-37	https://open.spotify.com/track/4LOZx0Q7viMrNmV4KQ7J0R	La casa del sol naixent — Els Dracs
@@ -43,3 +47,14 @@
 49	bb0dfd66-6b15-45ac-bec3-c4980935ec7b	https://open.spotify.com/track/4SkF5mpMdLSy2ZHWcoqOPV	Les estrelles — Manel
 50	8853e543-6dab-4d02-b09b-1b59a25d65ca	https://open.spotify.com/track/0y9QTL8vzC28SmUvLM4t2C	Serrallonga — Esquirols
 51	91e1c9a6-b4c5-491d-a851-046640eba0c8	https://open.spotify.com/track/3rn7vtyiRGTexwbkYfnEn9	Aniversari — Manel
+52	b87be52b-8d21-43b7-b0b0-a7adf5402914	https://open.spotify.com/track/0q1TD0i8SaMHUw7Zfp9hKN	Bancals — Oques grasses
+53	a2ef5182-0728-48c5-b60a-0b1a20230458	https://open.spotify.com/track/0vofzna9wXtyY7eHKSnmdt	Corren — Gossos
+54	37c629f0-c3dc-4bb9-8a8d-8c1ce77c83f9	https://open.spotify.com/track/3zwg0XnEPeZuzj79YHvdDH	Quan tot s’enlaira — Txarango
+55	4d20d370-ea57-4ed1-9e65-6bd5fb576dff	https://open.spotify.com/track/3Z2MdfVNPD8JvIvDthhwUH	Cançó de l’aire — Oques Grasses
+56	bdfdce94-36e4-4468-8ab3-9a3b61eff08a	https://open.spotify.com/track/1y3CTGxLIcngvG9vvARZ1H	Cançó d'Osman
+57	80f3185f-c541-4857-8057-ab7aecfbb1e0	https://open.spotify.com/track/4PUXxYHa4QCYMOyD0qNAQx	En peu de guerra — Catarres
+58	36930453-06b0-463c-9420-58c16b557455	https://open.spotify.com/track/6JXNeypjzzan6VoMP0Q5Qm	Fullar sempre — Oques grasses
+59	9c781c3f-40d9-413f-ad37-da1c3b1439f8	https://open.spotify.com/track/6TxjvaojdMDUEhbGoitN4H	Jean-Luc — Els amics de les arts
+60	d045cb91-f522-4777-83aa-001bede73149	https://open.spotify.com/track/7ezpkijTuDj5ltOWV0Lhpj	Així tot — Ja t'ho diré
+61	11704eaf-9d15-4ef7-8868-106ce91efc91	https://open.spotify.com/track/5HU45C3HIO8c52dvM6wyuf	Per nosaltres i els de dalt — Joan Dausa
+62	84e701ef-3689-4d5f-9733-eb9c53db4748	https://open.spotify.com/track/4OVeGzoAfcoAQgmaqkU7m0	Si ens veiessis — Joan Dausa

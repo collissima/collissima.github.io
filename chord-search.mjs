@@ -5,12 +5,15 @@ import { toInline, chordsIn } from './public/chords.js';
 const UA = { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36', 'Accept-Language': 'ca,es;q=0.8,en;q=0.6' };
 const norm = (s = '') => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\(.*?\)/g, ' ').replace(/[^a-z0-9]+/g, ' ').trim();
 const GENERIC = /^(popular|populars|cancons populars|tradicional.*|traditional|anonim|desconegut)?$/;
-const ENT = { quot: '"', amp: '&', lt: '<', gt: '>', nbsp: ' ', apos: "'", rsquo: '’', lsquo: '‘', ldquo: '“', rdquo: '”', hellip: '…', middot: '·', iexcl: '¡', iquest: '¿', laquo: '«', raquo: '»', ndash: '–', mdash: '—', ordf: 'ª', ordm: 'º', szlig: 'ß', acute: "'", grave: "'" };
+const ENT = { quot: '"', amp: '&', lt: '<', gt: '>', nbsp: ' ', apos: "'", rsquo: '’', lsquo: '‘', ldquo: '“', rdquo: '”', hellip: '…', middot: '·', iexcl: '¡', iquest: '¿', laquo: '«', raquo: '»', ndash: '–', mdash: '—', ordf: 'ª', ordm: 'º', bull: '•', szlig: 'ß', acute: "'", grave: "'" };
 const decode1 = (s) => s
   .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n))
   .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
   .replace(/&([a-z]+);/gi, (m, n) => ENT[n] ?? accent(n) ?? m);
-const decode = (s) => decode1(decode1(s));
+// Alguns webs (Cifra Club) fan servir &#146; i companyia, que són de Windows-1252: ’ “ ” … en lloc de caràcters de control.
+const CP1252 = ['€', '', '‚', 'ƒ', '„', '…', '†', '‡', 'ˆ', '‰', 'Š', '‹', 'Œ', '', 'Ž', '', '', '‘', '’', '“', '”', '•', '–', '—', '˜', '™', 'š', '›', 'œ', '', 'ž', 'Ÿ'];
+const decode = (s) => decode1(decode1(s)).replace(/[\u0080-\u009f]/g, (c) => CP1252[c.charCodeAt(0) - 0x80])
+  .replace(/l[•∙]l/g, 'l·l'); // ela geminada escrita amb &bull;
 // &aacute; &ntilde; &ccedil; ...
 function accent(n) {
   const m = n.match(/^([a-zA-Z])(acute|grave|uml|circ|tilde|cedil)$/);

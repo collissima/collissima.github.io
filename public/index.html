@@ -106,7 +106,9 @@ body.home .bar .logo span{visibility:hidden}
 .ln.blank{height:.9em;min-height:0}
 .ln.sec{display:inline-block;font-weight:800;font-size:.72em;color:#fff;background:var(--pine);padding:1px 10px;border-radius:99px;margin:.7em 0 .3em}
 .ln.cmt{font-style:italic;color:var(--mute);font-size:.8em}
+.ln{overflow-wrap:anywhere}
 .sg{display:inline-flex;flex-direction:column;vertical-align:bottom;white-space:pre}
+.w{display:inline-flex;align-items:flex-end;vertical-align:bottom}
 .sg i{font-style:normal;font-weight:800;color:var(--chord);font-size:.82em;line-height:1.25;min-height:1.25em;padding-right:.4em}
 .nochords .sg i{display:none}.nochords .ln.chonly{display:none}
 .notice{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:14px 16px;border-radius:14px;background:var(--soft);margin:18px 0}
@@ -192,13 +194,36 @@ function render(text, k) {
     if (parts.length === 1) return `<p class="ln">${esc(l)}</p>`;
     if (parts.length === 3 && !parts[0].trim() && !parts[2].trim() && !isChord(parts[1])) return `<div><span class="ln sec">${esc(parts[1].replace(/:$/, ''))}</span></div>`;
     const lyric = parts.filter((_, i) => i % 2 === 0).join('').trim();
-    let h = parts[0] ? `<span class="sg"><i></i>${esc(parts[0])}</span>` : '';
+    // Al mòbil la línia només s'ha de partir entre paraules, mai a dins d'una paraula.
+    // Trossos: {c: acord, t: text} van junts dins la mateixa paraula; ' ' = espai (s'hi pot partir);
+    // '' = es pot partir sense espai (abans d'un acord que cau sobre un espai).
+    // Sota cada acord hi va el text just per cobrir-ne l'amplada, perquè no quedin forats.
+    const bits = [];
+    const add = (c, t) => {
+      const tok = t.split(/(\s+)/).filter(Boolean);
+      let i = 0;
+      if (c) {
+        let head = '';
+        if (/^\s/.test(tok[0] || '')) bits.push('');
+        while (i < tok.length && !(/^\s/.test(tok[i]) && head.trim().length > Math.ceil(c.length * 1.25))) head += /^\s/.test(tok[i++]) ? ' ' : tok[i - 1];
+        // si acaba en espai, l'espai va fora perquè s'hi pugui saltar de línia
+        if (head.length > 1 && head.endsWith(' ')) { bits.push({ c, t: head.slice(0, -1) }, ' '); return void add('', tok.slice(i).join('')); }
+        bits.push({ c, t: head });
+      }
+      for (; i < tok.length; i++) bits.push(/^\s/.test(tok[i]) ? ' ' : { c: '', t: tok[i] });
+    };
+    add('', parts[0]);
     for (let i = 1; i < parts.length; i += 2) {
       const c = parts[i], t = parts[i + 1] || '';
-      if (!isChord(c)) { h += `<span class="sg"><i></i>${esc('[' + c + ']' + t)}</span>`; continue; }
-      h += `<span class="sg"><i>${esc(transpose(c, k))}</i>${t ? esc(t) : '&nbsp;'}</span>`;
+      if (isChord(c)) add(transpose(c, k), t); else add('', '[' + c + ']' + t);
     }
-    return `<p class="ln${lyric ? '' : ' chonly'}">${h}</p>`;
+    // les paraules sense acord van com a text normal: si la línia salta, el tros sense acords no deixa un buit a dalt
+    const sg = b => b.c ? `<span class="sg"><i>${esc(b.c)}</i>${b.t ? esc(b.t) : '&nbsp;'}</span>` : esc(b.t);
+    let h = '', word = [];
+    const flush = () => { if (word.length) h += word.length > 1 ? `<span class="w">${word.map(sg).join('')}</span>` : sg(word[0]); word = []; };
+    for (const b of bits) { if (typeof b === 'string') { flush(); h += b; } else word.push(b); }
+    flush();
+    return `<p class="ln${lyric ? '' : ' chonly'}">${h.trim()}</p>`;
   }).join('');
 }
 
