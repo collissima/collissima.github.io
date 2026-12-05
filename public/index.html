@@ -27,6 +27,8 @@ button,.btn{font:700 15px Nunito,system-ui,sans-serif;border:1.5px solid var(--l
 button:active{transform:scale(.97)}button:disabled{opacity:.6;cursor:progress}
 button.pri{background:var(--fire);border-color:var(--fire);color:#fff}
 button.on{background:var(--pine);border-color:var(--pine);color:#fff}
+a.btn.sp{color:#1db954;border-color:#1db95466}
+a.btn svg{width:18px;height:18px;flex:none}
 button svg{width:18px;height:18px;flex:none}
 button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--ember);outline-offset:2px}
 input,textarea{font:16px Nunito,system-ui,sans-serif;width:100%;padding:11px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink)}
@@ -147,6 +149,7 @@ let songs = [], query = '', filter = 'tot', busy = false;
 const st = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch {} };
 const toast = (t) => { const e = $('#toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove('on'), 2800); };
 const ICON = {
+  spotify: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M7 9.5c3.5-1 7-.7 10 1M7.5 12.8c3-.8 5.8-.5 8.3.9M8 16c2.3-.6 4.5-.4 6.5.7"/></svg>',
   search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>',
   guitar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m14 10 6-6m-2-2 4 4"/><path d="M11.5 8.5c-1.5-1.5-4-1.2-5 .5L5 11.5c-2 0-3.5 1.5-3 3.5.4 2 2.6 4.6 4.6 5.4 2 .7 4-.6 4-2.9l2.5-1.5c1.7-1 2-3.5.5-5"/><circle cx="8.5" cy="15.5" r="1.5"/></svg>',
   print: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M7 14h10v7H7z"/></svg>',
@@ -311,6 +314,7 @@ function viewSong(s) {
       ${ch ? `<span class="grp" title="Transposa"><button id="dn" aria-label="Baixa mig to">−</button><span id="kk">To 0</span><button id="up" aria-label="Puja mig to">+</button></span><button id="tc" class="${showC ? 'on' : ''}">${ICON.guitar}<span class="lbl">Acords</span></button>` : ''}
       <span class="grp"><button id="sm" aria-label="Lletra més petita">A−</button><button id="bg" aria-label="Lletra més gran">A+</button></span>
       <button id="auto" title="Desplaçament automàtic">${ICON.play}</button>
+      ${s.spotify ? `<a class="btn sp" href="${esc(s.spotify)}" target="_blank" rel="noopener" title="Escolta-la a Spotify">${ICON.spotify}<span class="lbl">Spotify</span></a>` : ''}
       <span style="flex:1"></span>
       <button id="ed">${ICON.edit}<span class="lbl">Edita</span></button><button id="pr" aria-label="Imprimeix">${ICON.print}</button>
     </div></div>
@@ -375,6 +379,8 @@ function viewEdit(s) {
       <div class="hint">Enganxa-hi acords de qualsevol web (acords a la línia de sobre) i es posaran sols en format <code>[G]Ara [D]cantem</code>. ${!isNew ? chordLinks(s) : ''}</div>
       <textarea id="tx" spellcheck="false" placeholder="Deixa-ho buit: en desar es buscaran la lletra i els acords automàticament.">${esc(s.text)}</textarea>
       <label for="so">Font de la lletra</label><input id="so" value="${esc(s.source)}">
+      <label for="sp">Enllaç de Spotify</label><input id="sp" type="url" inputmode="url" placeholder="https://open.spotify.com/track/…" value="${esc(s.spotify || '')}">
+      <div class="hint">A Spotify: a la cançó, «Comparteix» → «Copia l’enllaç de la cançó» i enganxa’l aquí. Deixa-ho buit si no hi és.</div>
       <div class="row" style="margin-top:16px"><button class="pri">${isNew ? 'Desa i busca lletra i acords' : 'Desa'}</button><button type="button" id="cn">Cancel·la</button>${isNew ? '' : '<span style="flex:1"></span><button type="button" id="del">Esborra</button>'}</div>
     </form></div>`;
   const tx = $('#tx');
@@ -399,7 +405,7 @@ function viewEdit(s) {
   $('#f').onsubmit = async e => {
     e.preventDefault();
     const btn = $('button.pri', e.target); btn.disabled = true; btn.textContent = isNew ? 'Buscant lletra…' : 'Desant…';
-    const body = { title: $('#ti').value, artist: $('#ar').value, text: toInline(tx.value), source: $('#so').value };
+    const body = { title: $('#ti').value, artist: $('#ar').value, text: toInline(tx.value), source: $('#so').value, spotify: $('#sp').value };
     try {
       let r = isNew ? await api('/api/songs', { method: 'POST', body: JSON.stringify(body) })
                     : await api('/api/songs/' + s.id, { method: 'PUT', body: JSON.stringify(body) });

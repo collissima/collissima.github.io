@@ -19,6 +19,14 @@ function withCors(req, res) {
   return new Response(res.body, { status: res.status, headers: h });
 }
 const clean = (v, max) => String(v ?? '').slice(0, max).trim();
+// Enllaç de Spotify: accepta l'enllaç de compartir (amb ?si=…, intl-xx) o spotify:track:…
+// i el deixa net (https://open.spotify.com/track/ID). Buit = sense enllaç; null = no vàlid.
+export function spotifyLink(v) {
+  const t = clean(v, 500);
+  if (!t) return '';
+  const m = t.match(/^(?:https?:\/\/open\.spotify\.com\/(?:intl-[a-z-]+\/)?(track|album|playlist)\/|spotify:(track|album|playlist):)([A-Za-z0-9]{22})(?:[?#].*)?$/);
+  return m ? `https://open.spotify.com/${m[1] || m[2]}/${m[3]}` : null;
+}
 
 export function createApi({ store, pin = '', assets, photo }) {
   // Límit d'intents de PIN equivocats per adreça: 10 cada 10 minuts.
@@ -66,6 +74,9 @@ export function createApi({ store, pin = '', assets, photo }) {
         if (dup) return json(409, { error: `Ja hi és: #${dup.num} ${dup.title}`, song: dup });
         const now = new Date().toISOString();
         const song = { id: crypto.randomUUID(), num: Math.max(0, ...songs.map((s) => s.num || 0)) + 1, title, artist: clean(b.artist, 200), text: clean(b.text, 60000), source: clean(b.source, 300), createdAt: now, updatedAt: now };
+        const sp = spotifyLink(b.spotify);
+        if (sp === null) return json(400, { error: 'L’enllaç de Spotify no és vàlid' });
+        if (sp) song.spotify = sp;
         if (!song.text) {
           const r = await findLyrics(song.title, song.artist).catch(() => []);
           if (r[0]) { song.text = r[0].lyrics; song.source = `Lletra: LRCLIB (${r[0].artist} – ${r[0].title})`; }
@@ -101,6 +112,11 @@ export function createApi({ store, pin = '', assets, photo }) {
         if (!s) return json(404, { error: 'No trobada' });
         if (req.method === 'DELETE') { await store.remove(s.id); return json(200, { ok: true }); }
         const b = await req.json();
+        if ('spotify' in b) {
+          const sp = spotifyLink(b.spotify);
+          if (sp === null) return json(400, { error: 'L’enllaç de Spotify no és vàlid' });
+          if (sp) s.spotify = sp; else delete s.spotify;
+        }
         for (const [k, max] of [['title', 200], ['artist', 200], ['text', 60000], ['source', 300], ['chordSource', 300], ['key', 10]])
           if (k in b) s[k] = clean(b[k], max);
         s.updatedAt = new Date().toISOString();
